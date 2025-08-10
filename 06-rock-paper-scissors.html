@@ -4,14 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>rock-paper-scissors game</title>
+    
+</head>
+<body>
+    <p>rock-paper-scissors game   </p>
+    <button onclick="
+      playGame('rock');
+    ">rock</button>
+    <button onclick="
+        playGame('paper');"
+    >paper </button>
+    <button onclick="
+    playGame('scissor')"
+    >scissor</button>
+    <button onclick="
+    score.wins = 0;
+    score.ties = 0;
+    score.losses = 0;
+    localStorage.removeItem('score');
+    alert('The game was reset');
+    ">reset</button>
     <script>
-      const score = {
-         wins : 0,
-         losses : 0,
-         ties : 0
-      };
-         function playGame(playerMove){
-            const ComputerMove = PickComputerMove();
+      let score = JSON.parse(localStorage.getItem('score'))||
+         {
+            wins:0,
+            losses:0,
+            ties:0
+         } ;
+      /*if(!score) {
+         score={
+            wins:0,
+            losses:0,
+            ties:0
+         };
+      }*/
+      function playGame(playerMove){
+            const ComputerMove = PickComputerMove();  
       let result = '';
       if (playerMove === 'rock'){   
                if (ComputerMove === 'rock'){
@@ -48,7 +76,11 @@
          score.ties += 1;
       }else if (result === 'You win'){
          score.wins += 1;
-      }      
+      }
+      
+      
+      localStorage.setItem('score', JSON.stringify(score));
+
       alert(`you picked ${playerMove}. computer picked ${ComputerMove}. ${result}
       wins:${score.wins},lose:${score.losses},tie:${score.ties}`);
       }
@@ -69,26 +101,6 @@
      } 
      return ComputerMove;
    }
-      
-
-    </script>
-</head>
-<body>
-    <p>rock-paper-scissors game   </p>
-    <button onclick="
-      playGame('rock');
-    ">rock</button>
-    <button onclick="
-        playGame('paper');"
-    >paper </button>
-    <button onclick="
-    playGame('scissor')"
-    >scissor</button>
-    <button onclick="
-    score.wins = 0;
-    score.ties = 0;
-    score.losses = 0;
-    alert('The game was reset')
-    ">reset</button>
+      </script>
 </body>
 </html>
